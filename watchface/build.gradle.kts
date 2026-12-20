@@ -4,8 +4,8 @@ plugins {
 
 val releaseVersionName = providers.gradleProperty("VERSION_NAME").orElse("1.0.0").get()
 val versionCodeBase = providers.gradleProperty("VERSION_CODE_BASE").map { it.toInt() }.orElse(100009).get()
-val signingKeystorePath = (System.getenv("WATCHFACE_SIGNING_KEYSTORE_PATH") ?: System.getenv("SIGNING_KEYSTORE_PATH"))
-    ?.takeIf { it.isNotBlank() }
+val signingKeystorePath = System.getenv("WATCHFACE_SIGNING_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+    ?: System.getenv("SIGNING_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
 val hasReleaseSigning = signingKeystorePath != null && file(signingKeystorePath).exists()
 
 android {
@@ -26,11 +26,11 @@ android {
         if (hasReleaseSigning) {
             create("release") {
                 storeFile = file(signingKeystorePath!!)
-                storePassword = System.getenv("WATCHFACE_SIGNING_STORE_PASSWORD")
+                storePassword = System.getenv("WATCHFACE_SIGNING_STORE_PASSWORD")?.takeIf { it.isNotBlank() }
                     ?: System.getenv("SIGNING_STORE_PASSWORD")
-                keyAlias = System.getenv("WATCHFACE_SIGNING_KEY_ALIAS")
+                keyAlias = System.getenv("WATCHFACE_SIGNING_KEY_ALIAS")?.takeIf { it.isNotBlank() }
                     ?: System.getenv("SIGNING_KEY_ALIAS")
-                keyPassword = System.getenv("WATCHFACE_SIGNING_KEY_PASSWORD")
+                keyPassword = System.getenv("WATCHFACE_SIGNING_KEY_PASSWORD")?.takeIf { it.isNotBlank() }
                     ?: System.getenv("SIGNING_KEY_PASSWORD")
             }
         }
