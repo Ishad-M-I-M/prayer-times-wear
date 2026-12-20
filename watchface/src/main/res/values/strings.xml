@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Prayer Arc</string>
+    <string name="colors_label">Color Theme</string>
+    <string name="theme_emerald">Emerald</string>
+    <string name="theme_midnight_gold">Midnight Gold</string>
+    <string name="theme_minimal_mono">Minimal Mono</string>
+    <string name="theme_desert_sand">Desert Sand</string>
+    <string name="slot_ring_label">Prayer Progress Ring</string>
+    <string name="slot_hero_label">Next Prayer Countdown</string>
+    <string name="slot_left_label">Next Reminder</string>
+    <string name="slot_right_label">Utility Slot</string>
+</resources>

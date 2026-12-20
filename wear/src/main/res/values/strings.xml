@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Prayer Times</string>
+    <string name="comp_next_prayer_label">Next Prayer Countdown</string>
+    <string name="comp_progress_label">Prayer Progress Ring</string>
+    <string name="comp_reminder_label">Prayer Reminder Countdown</string>
+    <string name="tile_label">Prayer Times</string>
+    <string name="notif_channel_name">Prayer Reminders</string>
+</resources>

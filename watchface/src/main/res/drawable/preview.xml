@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="450dp"
+    android:height="450dp"
+    android:viewportWidth="450"
+    android:viewportHeight="450">
+    <!-- Pure AMOLED black circular background -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M225,225m-225,0a225,225 0,1 1,450 0a225,225 0,1 1,-450 0" />
+    <!-- Subtle track ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M225,21a204,204 0,1 1,-0.1 0"
+        android:strokeWidth="12"
+        android:strokeColor="#FF1C2421" />
+    <!-- Emerald progress arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M225,21 A204,204 0 1,1 70,356"
+        android:strokeWidth="12"
+        android:strokeLineCap="round"
+        android:strokeColor="#FF10B981" />
+    <!-- Hero prayer capsule hint -->
+    <path
+        android:fillColor="#2E10B981"
+        android:pathData="M115,256 h220 a28,28 0 0,1 28,28 v4 a28,28 0 0,1 -28,28 h-220 a28,28 0 0,1 -28,-28 v-4 a28,28 0 0,1 28,-28 z"
+        android:strokeWidth="2"
+        android:strokeColor="#FF10B981" />
+    <!-- Bottom left & right circular complications -->
+    <path
+        android:fillColor="#14FFFFFF"
+        android:pathData="M158,366m-28,0a28,28 0,1 1,56 0a28,28 0,1 1,-56 0"
+        android:strokeWidth="1.5"
+        android:strokeColor="#33FFFFFF" />
+    <path
+        android:fillColor="#14FFFFFF"
+        android:pathData="M292,366m-28,0a28,28 0,1 1,56 0a28,28 0,1 1,-56 0"
+        android:strokeWidth="1.5"
+        android:strokeColor="#33FFFFFF" />
+</vector>
