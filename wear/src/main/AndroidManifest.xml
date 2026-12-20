@@ -61,7 +61,7 @@
                 android:value="3600" />
             <meta-data
                 android:name="android.support.wearable.complications.SAFE_WATCH_FACES"
-                android:value="com.prayertimes.watchface" />
+                android:value="com.sa2s.prayertimes.watchface" />
         </service>
 
         <!-- Complication 2: Outer Progress / Reminder Countdown Ring (RANGED_VALUE) -->
@@ -82,7 +82,7 @@
                 android:value="1800" />
             <meta-data
                 android:name="android.support.wearable.complications.SAFE_WATCH_FACES"
-                android:value="com.prayertimes.watchface" />
+                android:value="com.sa2s.prayertimes.watchface" />
         </service>
 
         <!-- Complication 3: Dedicated Prayer Reminder Countdown (SHORT_TEXT, RANGED_VALUE) -->
@@ -103,7 +103,7 @@
                 android:value="3600" />
             <meta-data
                 android:name="android.support.wearable.complications.SAFE_WATCH_FACES"
-                android:value="com.prayertimes.watchface" />
+                android:value="com.sa2s.prayertimes.watchface" />
         </service>
 
         <!-- Wear OS Prayer Schedule Tile -->

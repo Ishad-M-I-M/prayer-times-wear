@@ -10,11 +10,11 @@ val hasReleaseSigning = signingKeystorePath != null && file(signingKeystorePath)
 
 android {
     enableKotlin = false
-    namespace = "com.prayertimes.watchface"
+    namespace = "com.sa2s.prayertimes.watchface"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.prayertimes.watchface"
+        applicationId = "com.sa2s.prayertimes.watchface"
         minSdk = 34
         targetSdk = 37
         // Distinct suffix (3) matching release versioning scheme

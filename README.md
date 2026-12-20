@@ -24,9 +24,9 @@ Android companion app, Wear OS companion app, Prayer Tile, Complication provider
 | Module | Package / Application ID | Purpose |
 | :--- | :--- | :--- |
 | `:core` | `com.prayertimes.core` | Shared models, ACJU loader & zone resolver, AlAdhan/custom/offline providers, timeline & alarm engine |
-| `:mobile` | `com.prayertimes.app` | Android phone app (Material 3, 4 tabs: Today, Reminders, Source, Watch) |
-| `:wear` | `com.prayertimes.app` | Wear OS companion app, 3 Complication providers, Prayer Tile, exact alarms & haptics |
-| `:watchface` | `com.prayertimes.watchface` | Declarative Watch Face Format v2 package (0 `.dex` files) |
+| `:mobile` | `com.sa2s.prayertimes` | Android phone app (Material 3, 4 tabs: Today, Reminders, Source, Watch) |
+| `:wear` | `com.sa2s.prayertimes` | Wear OS companion app, 3 Complication providers, Prayer Tile, exact alarms & haptics |
+| `:watchface` | `com.sa2s.prayertimes.watchface` | Declarative Watch Face Format v2 package (0 `.dex` files) |
 | `tools/acju-sync/` | Python 3 | Reproducible ACJU PDF ingestion & validation script |
 
 ## Local Development

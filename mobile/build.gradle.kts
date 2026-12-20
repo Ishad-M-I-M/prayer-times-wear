@@ -15,7 +15,7 @@ android {
 
     defaultConfig {
         // Shared with :wear so Wearable Data Layer sync pairs automatically
-        applicationId = "com.prayertimes.app"
+        applicationId = "com.sa2s.prayertimes"
         minSdk = 26
         targetSdk = 36
         // Distinct suffix (1) so :mobile and :wear never collide on Google Play

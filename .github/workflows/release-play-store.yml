@@ -25,7 +25,7 @@ on:
           - draft
           - completed
       publish_watchface:
-        description: 'Upload standalone WFF watch face (com.prayertimes.watchface)'
+        description: 'Upload standalone WFF watch face (com.sa2s.prayertimes.watchface)'
         required: true
         type: boolean
         default: true
@@ -185,7 +185,7 @@ jobs:
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: com.prayertimes.app
+          packageName: com.sa2s.prayertimes
           releaseFiles: mobile/build/outputs/bundle/release/mobile-release.aab
           mappingFile: mobile/build/outputs/mapping/release/mapping.txt
           track: ${{ steps.meta.outputs.phone_track }}
@@ -197,7 +197,7 @@ jobs:
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: com.prayertimes.app
+          packageName: com.sa2s.prayertimes
           releaseFiles: wear/build/outputs/bundle/release/wear-release.aab
           mappingFile: wear/build/outputs/mapping/release/mapping.txt
           track: ${{ steps.meta.outputs.wear_track }}
@@ -209,7 +209,7 @@ jobs:
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: com.prayertimes.watchface
+          packageName: com.sa2s.prayertimes.watchface
           releaseFiles: watchface/build/outputs/bundle/release/watchface-release.aab
           track: ${{ vars.WATCHFACE_PLAY_TRACK || 'wear:internal' }}
           status: ${{ steps.meta.outputs.release_status }}

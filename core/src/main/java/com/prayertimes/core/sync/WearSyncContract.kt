@@ -18,7 +18,7 @@ object WearSyncContract {
     const val PATH_TOGGLE_REMINDER = "/prayer_times/toggle_reminder"
     const val PATH_DISMISS_REMINDER = "/prayer_times/dismiss_reminder"
 
-    const val WATCH_FACE_PACKAGE = "com.prayertimes.watchface"
+    const val WATCH_FACE_PACKAGE = "com.sa2s.prayertimes.watchface"
 
     private val json = Json {
         ignoreUnknownKeys = true

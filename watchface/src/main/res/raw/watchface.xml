@@ -40,7 +40,7 @@
                 direction="CLOCKWISE"
                 outlinePadding="2.0" />
             <DefaultProviderPolicy
-                primaryProvider="com.prayertimes.app/com.prayertimes.wear.complications.NextPrayerProgressComplicationService"
+                primaryProvider="com.sa2s.prayertimes/com.prayertimes.wear.complications.NextPrayerProgressComplicationService"
                 primaryProviderType="RANGED_VALUE"
                 defaultSystemProvider="WATCH_BATTERY"
                 defaultSystemProviderType="RANGED_VALUE" />
@@ -134,7 +134,7 @@
             supportedTypes="LONG_TEXT SHORT_TEXT EMPTY">
             <BoundingRoundBox x="0" y="0" width="320" height="84" cornerRadius="42" outlinePadding="2.0" />
             <DefaultProviderPolicy
-                primaryProvider="com.prayertimes.app/com.prayertimes.wear.complications.NextPrayerComplicationService"
+                primaryProvider="com.sa2s.prayertimes/com.prayertimes.wear.complications.NextPrayerComplicationService"
                 primaryProviderType="LONG_TEXT"
                 defaultSystemProvider="NEXT_EVENT"
                 defaultSystemProviderType="LONG_TEXT" />
@@ -224,7 +224,7 @@
             supportedTypes="SHORT_TEXT EMPTY">
             <BoundingRoundBox x="0" y="0" width="104" height="72" cornerRadius="36" outlinePadding="2.0" />
             <DefaultProviderPolicy
-                primaryProvider="com.prayertimes.app/com.prayertimes.wear.complications.ReminderCountdownComplicationService"
+                primaryProvider="com.sa2s.prayertimes/com.prayertimes.wear.complications.ReminderCountdownComplicationService"
                 primaryProviderType="SHORT_TEXT"
                 defaultSystemProvider="SUNRISE_SUNSET"
                 defaultSystemProviderType="SHORT_TEXT" />

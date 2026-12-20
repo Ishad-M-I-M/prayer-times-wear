@@ -4,9 +4,9 @@ The tag-triggered release workflow (`.github/workflows/release-play-store.yml`) 
 
 | Module | Package Name | `versionCode` formula | Default Play Track |
 | :--- | :--- | :--- | :--- |
-| `:mobile` | `com.prayertimes.app` | `VERSION_CODE_BASE * 10 + 1` | `internal` |
-| `:wear` | `com.prayertimes.app` | `VERSION_CODE_BASE * 10 + 2` | `wear:internal` |
-| `:watchface` | `com.prayertimes.watchface` | `VERSION_CODE_BASE * 10 + 3` | `wear:internal` |
+| `:mobile` | `com.sa2s.prayertimes` | `VERSION_CODE_BASE * 10 + 1` | `internal` |
+| `:wear` | `com.sa2s.prayertimes` | `VERSION_CODE_BASE * 10 + 2` | `wear:internal` |
+| `:watchface` | `com.sa2s.prayertimes.watchface` | `VERSION_CODE_BASE * 10 + 3` | `wear:internal` |
 
 *(For `v1.0.0`, `VERSION_CODE_BASE` is `100009` → `:mobile=1000091`, `:wear=1000092`, `:watchface=1000093`.)*
 
@@ -35,14 +35,14 @@ base64 -w 0 upload-keystore.jks > upload-keystore.b64.txt
 
 Because Watch Face Format (WFF) packages must be separate apps (`hasCode="false"`), create **two** apps in Play Console:
 
-1. **Prayer Times** (`com.prayertimes.app`)
+1. **Prayer Times** (`com.sa2s.prayertimes`)
    - Go to **Test and release → Advanced settings → Form factors → Add new form factor → Wear OS**.
    - Opt in to Wear OS distribution and complete the required Wear OS screenshots/store listing details.
-2. **Prayer Arc Watch Face** (`com.prayertimes.watchface`)
+2. **Prayer Arc Watch Face** (`com.sa2s.prayertimes.watchface`)
    - Go to **Test and release → Advanced settings → Form factors → Add new form factor → Wear OS**.
    - Complete the required watch face screenshots/store listing details.
 
-> **Important Note on Package Names**: Google Play requires globally unique `applicationId`s. If `com.prayertimes.app` or `com.prayertimes.watchface` is already claimed by another developer, update `applicationId` in `mobile/build.gradle.kts`, `wear/build.gradle.kts`, `watchface/build.gradle.kts`, `wear/src/main/AndroidManifest.xml` (`SAFE_WATCH_FACES`), `watchface/src/main/res/raw/watchface.xml` (`primaryProvider`), and `WearSyncContract.kt` (`WATCH_FACE_PACKAGE`) before your first upload.
+> **Important Note on Package Names**: Google Play requires globally unique `applicationId`s. If `com.sa2s.prayertimes` or `com.sa2s.prayertimes.watchface` is already claimed by another developer, update `applicationId` in `mobile/build.gradle.kts`, `wear/build.gradle.kts`, `watchface/build.gradle.kts`, `wear/src/main/AndroidManifest.xml` (`SAFE_WATCH_FACES`), `watchface/src/main/res/raw/watchface.xml` (`primaryProvider`), and `WearSyncContract.kt` (`WATCH_FACE_PACKAGE`) before your first upload.
 
 ### 3. Perform the First Manual AAB Upload
 
@@ -57,9 +57,9 @@ Google Play's API rejects automated uploads until **each app/track has been init
    ./gradlew :mobile:bundleRelease :wear:bundleRelease :watchface:bundleRelease
    ```
 2. Upload manually once to:
-   - `com.prayertimes.app` → **Internal testing (Phone)** (`mobile-release.aab`)
-   - `com.prayertimes.app` → **Internal testing (Wear OS)** (`wear-release.aab`)
-   - `com.prayertimes.watchface` → **Internal testing (Wear OS)** (`watchface-release.aab`)
+   - `com.sa2s.prayertimes` → **Internal testing (Phone)** (`mobile-release.aab`)
+   - `com.sa2s.prayertimes` → **Internal testing (Wear OS)** (`wear-release.aab`)
+   - `com.sa2s.prayertimes.watchface` → **Internal testing (Wear OS)** (`watchface-release.aab`)
 3. Save them as drafts (or roll out to internal testers).
 
 ### 4. Create a Google Play Developer API Service Account
