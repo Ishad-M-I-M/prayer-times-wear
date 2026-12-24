@@ -24,6 +24,7 @@ import com.prayertimes.core.model.WatchHapticPattern
 import com.prayertimes.mobile.MobileApp
 import com.prayertimes.mobile.alarm.PhoneAlarmScheduler
 import com.prayertimes.mobile.sync.WatchConnectionInfo
+import com.prayertimes.mobile.widget.PrayerTimesWidgetProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -103,6 +104,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 cachedToday = todayNet
                 cachedTomorrow = tomorrowNet
                 recomputeSnapshot()
+                PrayerTimesWidgetProvider.updateAll(app)
             }
         }
     }
@@ -128,6 +130,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             app.settingsStore.updateSettings(transform)
             PhoneAlarmScheduler.rescheduleNext(app)
+            PrayerTimesWidgetProvider.updateAll(app)
             app.wearSyncManager.pushScheduleToWatch()
         }
     }
@@ -228,6 +231,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 else "Refresh failed: ${res.exceptionOrNull()?.message}"
             )
             refreshSchedule(s, allowNetwork = false)
+            PrayerTimesWidgetProvider.updateAll(app)
         }
     }
 

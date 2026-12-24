@@ -17,3 +17,4 @@
 # Keep Wearable listener & broadcast receivers
 -keep class com.prayertimes.mobile.sync.PhoneWearListenerService { *; }
 -keep class com.prayertimes.mobile.alarm.*Receiver { *; }
+-keep class com.prayertimes.mobile.widget.PrayerTimesWidgetProvider { *; }

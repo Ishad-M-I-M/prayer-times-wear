@@ -9,6 +9,7 @@ import androidx.core.app.NotificationCompat
 import com.prayertimes.mobile.MobileApp
 import com.prayertimes.mobile.R
 import com.prayertimes.mobile.ui.MainActivity
+import com.prayertimes.mobile.widget.PrayerTimesWidgetProvider
 import kotlinx.coroutines.launch
 
 class PhoneAlarmReceiver : BroadcastReceiver() {
@@ -40,6 +41,7 @@ class PhoneAlarmReceiver : BroadcastReceiver() {
         app.appScope.launch {
             try {
                 PhoneAlarmScheduler.rescheduleNext(context)
+                PrayerTimesWidgetProvider.updateAll(context)
             } finally {
                 pending.finish()
             }

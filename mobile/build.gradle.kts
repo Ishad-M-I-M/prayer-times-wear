@@ -82,4 +82,6 @@ dependencies {
     implementation(libs.play.services.wearable)
     implementation(libs.play.services.location)
     implementation(libs.androidx.wear.remote.interactions)
+
+    testImplementation(libs.junit)
 }

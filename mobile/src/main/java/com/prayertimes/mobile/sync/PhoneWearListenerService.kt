@@ -7,6 +7,7 @@ import com.prayertimes.core.model.PrayerReminderRule
 import com.prayertimes.core.sync.WearSyncContract
 import com.prayertimes.mobile.MobileApp
 import com.prayertimes.mobile.alarm.PhoneAlarmScheduler
+import com.prayertimes.mobile.widget.PrayerTimesWidgetProvider
 import kotlinx.coroutines.launch
 
 class PhoneWearListenerService : WearableListenerService() {
@@ -33,6 +34,7 @@ class PhoneWearListenerService : WearableListenerService() {
                             s.copy(reminderRules = map)
                         }
                         PhoneAlarmScheduler.rescheduleNext(app)
+                        PrayerTimesWidgetProvider.updateAll(app)
                         app.wearSyncManager.pushScheduleToWatch()
                     }
                 }

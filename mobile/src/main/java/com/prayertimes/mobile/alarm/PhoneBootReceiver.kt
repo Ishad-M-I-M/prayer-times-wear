@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.prayertimes.mobile.MobileApp
+import com.prayertimes.mobile.widget.PrayerTimesWidgetProvider
 import kotlinx.coroutines.launch
 
 class PhoneBootReceiver : BroadcastReceiver() {
@@ -13,6 +14,7 @@ class PhoneBootReceiver : BroadcastReceiver() {
         app.appScope.launch {
             try {
                 PhoneAlarmScheduler.rescheduleNext(context)
+                PrayerTimesWidgetProvider.updateAll(context)
             } finally {
                 pending.finish()
             }

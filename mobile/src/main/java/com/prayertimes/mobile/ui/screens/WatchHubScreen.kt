@@ -104,7 +104,7 @@ fun WatchHubScreen(
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = "Declarative Watch Face Format v2 with live zero-wakeup prayer countdown ring, amber reminder state, 4 color themes, and low-OPR Always-On Display.",
+                        text = "Declarative Watch Face Format v2 with Digital & Analog clock styles, live zero-wakeup prayer countdown ring, amber reminder state, 4 color themes, and low-OPR Always-On Display.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

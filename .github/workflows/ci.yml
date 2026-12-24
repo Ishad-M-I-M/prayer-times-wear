@@ -36,7 +36,7 @@ jobs:
       - name: Run unit tests & assemble debug APKs
         run: |
           chmod +x gradlew
-          ./gradlew :core:testDebugUnitTest :mobile:assembleDebug :wear:assembleDebug :watchface:assembleDebug
+          ./gradlew :core:testDebugUnitTest :mobile:testDebugUnitTest :mobile:assembleDebug :wear:assembleDebug :watchface:assembleDebug
 
       - name: Verify WFF watch face contains zero DEX files
         run: |

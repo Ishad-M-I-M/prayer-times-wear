@@ -10,4 +10,7 @@
     <string name="slot_hero_label">Next Prayer Countdown</string>
     <string name="slot_left_label">Next Reminder</string>
     <string name="slot_right_label">Utility Slot</string>
+    <string name="clock_style_label">Clock Style</string>
+    <string name="clock_style_digital">Digital</string>
+    <string name="clock_style_analog">Analog</string>
 </resources>

@@ -15,6 +15,14 @@
             <ColorOption id="2" displayName="theme_minimal_mono" colors="#FFE2E8F0 #FFF59E0B #FF202226" />
             <ColorOption id="3" displayName="theme_desert_sand" colors="#FFD97757 #FFF59E0B #FF261D1A" />
         </ColorConfiguration>
+        <ListConfiguration
+            id="clockStyle"
+            defaultValue="0"
+            displayName="clock_style_label"
+            screenReaderText="clock_style_label">
+            <ListOption id="0" displayName="clock_style_digital" screenReaderText="clock_style_digital" />
+            <ListOption id="1" displayName="clock_style_analog" screenReaderText="clock_style_analog" />
+        </ListConfiguration>
     </UserConfigurations>
 
     <Scene backgroundColor="#FF000000">
@@ -34,7 +42,7 @@
                 width="436"
                 height="436"
                 thickness="30"
-                isRoundEdge="true"
+                isRoundEdge="TRUE"
                 startAngle="1"
                 endAngle="359"
                 direction="CLOCKWISE"
@@ -46,34 +54,41 @@
                 defaultSystemProviderType="RANGED_VALUE" />
 
             <Complication type="RANGED_VALUE">
-                <!-- Interactive Ring (inset inside full 450x450 PartDraw so stroke never clips) -->
+                <!-- Interactive Track Ring -->
                 <PartDraw x="0" y="0" width="450" height="450" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
                     <Arc centerX="225" centerY="225" width="424" height="424" startAngle="1" endAngle="359">
                         <Stroke thickness="10" color="[CONFIGURATION.themeColor.2]" cap="ROUND" />
                     </Arc>
-                    <Condition>
-                        <Expressions>
-                            <Expression name="hasRamp"><![CDATA[[COMPLICATION.RANGED_VALUE_COLORS] != null]]></Expression>
-                        </Expressions>
-                        <Compare expression="hasRamp">
+                </PartDraw>
+                <!-- Interactive Progress Ring -->
+                <Condition>
+                    <Expressions>
+                        <Expression name="hasRamp"><![CDATA[[COMPLICATION.RANGED_VALUE_COLORS] != null]]></Expression>
+                    </Expressions>
+                    <Compare expression="hasRamp">
+                        <PartDraw x="0" y="0" width="450" height="450" alpha="255">
+                            <Variant mode="AMBIENT" target="alpha" value="0" />
                             <Arc centerX="225" centerY="225" width="424" height="424" startAngle="1" endAngle="359">
                                 <Stroke thickness="10" color="[CONFIGURATION.themeColor.1]" cap="ROUND" />
                                 <Transform
                                     target="endAngle"
                                     value="1 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * 358)" />
                             </Arc>
-                        </Compare>
-                        <Default>
+                        </PartDraw>
+                    </Compare>
+                    <Default>
+                        <PartDraw x="0" y="0" width="450" height="450" alpha="255">
+                            <Variant mode="AMBIENT" target="alpha" value="0" />
                             <Arc centerX="225" centerY="225" width="424" height="424" startAngle="1" endAngle="359">
                                 <Stroke thickness="10" color="[CONFIGURATION.themeColor.0]" cap="ROUND" />
                                 <Transform
                                     target="endAngle"
                                     value="1 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * 358)" />
                             </Arc>
-                        </Default>
-                    </Condition>
-                </PartDraw>
+                        </PartDraw>
+                    </Default>
+                </Condition>
 
                 <!-- Ambient AOD Ring (thin, low-OPR burn-in safe) -->
                 <PartDraw x="0" y="0" width="450" height="450" alpha="0">
@@ -105,23 +120,6 @@
                 </Font>
             </Text>
         </PartText>
-
-        <!-- Center Digital Clock (tapping opens Clock / Alarms) -->
-        <Group x="50" y="114" width="350" height="114" name="clock_tap_group">
-            <Launch target="ALARM" />
-            <DigitalClock x="0" y="0" width="350" height="114">
-                <!-- Interactive bold clock -->
-                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="350" height="114" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Font family="SYNC_TO_DEVICE" size="104" weight="SEMI_BOLD" color="#FFFFFFFF" />
-                </TimeText>
-                <!-- Ambient thin low-OPR clock -->
-                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="350" height="114" alpha="0">
-                    <Variant mode="AMBIENT" target="alpha" value="255" />
-                    <Font family="SYNC_TO_DEVICE" size="104" weight="THIN" color="#FFA3A3A3" />
-                </TimeText>
-            </DigitalClock>
-        </Group>
 
         <!-- Slot 1: Hero Next Prayer Countdown Capsule -->
         <ComplicationSlot
@@ -215,14 +213,14 @@
 
         <!-- Slot 2: Bottom-Left Reminder Countdown Complication -->
         <ComplicationSlot
-            x="108"
-            y="336"
-            width="104"
-            height="72"
+            x="114"
+            y="330"
+            width="100"
+            height="66"
             slotId="2"
             displayName="slot_left_label"
             supportedTypes="SHORT_TEXT EMPTY">
-            <BoundingRoundBox x="0" y="0" width="104" height="72" cornerRadius="36" outlinePadding="2.0" />
+            <BoundingRoundBox x="0" y="0" width="100" height="66" cornerRadius="33" outlinePadding="2.0" />
             <DefaultProviderPolicy
                 primaryProvider="com.sa2s.prayertimes/com.prayertimes.wear.complications.ReminderCountdownComplicationService"
                 primaryProviderType="SHORT_TEXT"
@@ -230,16 +228,16 @@
                 defaultSystemProviderType="SHORT_TEXT" />
 
             <Complication type="SHORT_TEXT">
-                <PartDraw x="0" y="0" width="104" height="72" alpha="255">
+                <PartDraw x="0" y="0" width="100" height="66" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <RoundRectangle x="4" y="4" width="96" height="64" cornerRadiusX="32" cornerRadiusY="32">
+                    <RoundRectangle x="4" y="4" width="92" height="58" cornerRadiusX="29" cornerRadiusY="29">
                         <Fill color="#14FFFFFF" />
                     </RoundRectangle>
-                    <RoundRectangle x="4" y="4" width="96" height="64" cornerRadiusX="32" cornerRadiusY="32">
+                    <RoundRectangle x="4" y="4" width="92" height="58" cornerRadiusX="29" cornerRadiusY="29">
                         <Stroke thickness="1.5" color="#33FFFFFF" />
                     </RoundRectangle>
                 </PartDraw>
-                <PartText x="8" y="13" width="88" height="22" alpha="255">
+                <PartText x="6" y="10" width="88" height="22" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="140" />
                     <Text align="CENTER" ellipsis="TRUE">
                         <Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="[CONFIGURATION.themeColor.1]">
@@ -249,7 +247,7 @@
                         </Font>
                     </Text>
                 </PartText>
-                <PartText x="8" y="34" width="88" height="26" alpha="255">
+                <PartText x="6" y="32" width="88" height="24" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="160" />
                     <Text align="CENTER" ellipsis="TRUE">
                         <Font family="SYNC_TO_DEVICE" size="18" weight="SEMI_BOLD" color="#FFE5E7EB">
@@ -264,25 +262,25 @@
 
         <!-- Slot 3: Bottom-Right Utility Complication (default Battery) -->
         <ComplicationSlot
-            x="238"
-            y="336"
-            width="104"
-            height="72"
+            x="236"
+            y="330"
+            width="100"
+            height="66"
             slotId="3"
             displayName="slot_right_label"
             supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY">
-            <BoundingRoundBox x="0" y="0" width="104" height="72" cornerRadius="36" outlinePadding="2.0" />
+            <BoundingRoundBox x="0" y="0" width="100" height="66" cornerRadius="33" outlinePadding="2.0" />
             <DefaultProviderPolicy
                 defaultSystemProvider="WATCH_BATTERY"
                 defaultSystemProviderType="RANGED_VALUE" />
 
             <Complication type="RANGED_VALUE">
-                <PartDraw x="0" y="0" width="104" height="72" alpha="255">
+                <PartDraw x="0" y="0" width="100" height="66" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <RoundRectangle x="4" y="4" width="96" height="64" cornerRadiusX="32" cornerRadiusY="32">
+                    <RoundRectangle x="4" y="4" width="92" height="58" cornerRadiusX="29" cornerRadiusY="29">
                         <Fill color="#14FFFFFF" />
                     </RoundRectangle>
-                    <RoundRectangle x="4" y="4" width="96" height="64" cornerRadiusX="32" cornerRadiusY="32">
+                    <RoundRectangle x="4" y="4" width="92" height="58" cornerRadiusX="29" cornerRadiusY="29">
                         <Stroke thickness="1.5" color="#33FFFFFF" />
                     </RoundRectangle>
                 </PartDraw>
@@ -291,13 +289,13 @@
                         <Expression name="hasIconRv"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
                     </Expressions>
                     <Compare expression="hasIconRv">
-                        <PartImage x="41" y="11" width="22" height="22" tintColor="#FFA1A1AA" alpha="255">
+                        <PartImage x="39" y="9" width="22" height="22" tintColor="#FFA1A1AA" alpha="255">
                             <Variant mode="AMBIENT" target="alpha" value="140" />
                             <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                         </PartImage>
                     </Compare>
                     <Default>
-                        <PartText x="8" y="13" width="88" height="22" alpha="255">
+                        <PartText x="6" y="10" width="88" height="22" alpha="255">
                             <Variant mode="AMBIENT" target="alpha" value="140" />
                             <Text align="CENTER" ellipsis="TRUE">
                                 <Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#FFA1A1AA">
@@ -309,7 +307,7 @@
                         </PartText>
                     </Default>
                 </Condition>
-                <PartText x="8" y="34" width="88" height="26" alpha="255">
+                <PartText x="6" y="32" width="88" height="24" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="160" />
                     <Text align="CENTER" ellipsis="TRUE">
                         <Font family="SYNC_TO_DEVICE" size="18" weight="SEMI_BOLD" color="#FFE5E7EB">
@@ -322,12 +320,12 @@
             </Complication>
 
             <Complication type="SHORT_TEXT">
-                <PartDraw x="0" y="0" width="104" height="72" alpha="255">
+                <PartDraw x="0" y="0" width="100" height="66" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <RoundRectangle x="4" y="4" width="96" height="64" cornerRadiusX="32" cornerRadiusY="32">
+                    <RoundRectangle x="4" y="4" width="92" height="58" cornerRadiusX="29" cornerRadiusY="29">
                         <Fill color="#14FFFFFF" />
                     </RoundRectangle>
-                    <RoundRectangle x="4" y="4" width="96" height="64" cornerRadiusX="32" cornerRadiusY="32">
+                    <RoundRectangle x="4" y="4" width="92" height="58" cornerRadiusX="29" cornerRadiusY="29">
                         <Stroke thickness="1.5" color="#33FFFFFF" />
                     </RoundRectangle>
                 </PartDraw>
@@ -336,13 +334,13 @@
                         <Expression name="hasIconSt"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
                     </Expressions>
                     <Compare expression="hasIconSt">
-                        <PartImage x="41" y="11" width="22" height="22" tintColor="#FFA1A1AA" alpha="255">
+                        <PartImage x="39" y="9" width="22" height="22" tintColor="#FFA1A1AA" alpha="255">
                             <Variant mode="AMBIENT" target="alpha" value="140" />
                             <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                         </PartImage>
                     </Compare>
                     <Default>
-                        <PartText x="8" y="13" width="88" height="22">
+                        <PartText x="6" y="10" width="88" height="22">
                             <Text align="CENTER" ellipsis="TRUE">
                                 <Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#FFA1A1AA">
                                     <Template><![CDATA[%s]]>
@@ -353,7 +351,7 @@
                         </PartText>
                     </Default>
                 </Condition>
-                <PartText x="8" y="34" width="88" height="26">
+                <PartText x="6" y="32" width="88" height="24">
                     <Text align="CENTER" ellipsis="TRUE">
                         <Font family="SYNC_TO_DEVICE" size="18" weight="SEMI_BOLD" color="#FFE5E7EB">
                             <Template><![CDATA[%s]]>
@@ -364,5 +362,89 @@
                 </PartText>
             </Complication>
         </ComplicationSlot>
+
+        <!-- Clock Style: Digital (default) or Analog (hands sweep over prayer slots) -->
+        <ListConfiguration id="clockStyle">
+            <ListOption id="0">
+                <!-- Center Digital Clock (tapping opens Clock / Alarms) -->
+                <Group x="50" y="114" width="350" height="114" name="clock_tap_group">
+                    <Launch target="ALARM" />
+                    <DigitalClock x="0" y="0" width="350" height="114">
+                        <!-- Interactive bold clock -->
+                        <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="350" height="114" alpha="255">
+                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                            <Font family="SYNC_TO_DEVICE" size="104" weight="SEMI_BOLD" color="#FFFFFFFF" />
+                        </TimeText>
+                        <!-- Ambient thin low-OPR clock -->
+                        <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="350" height="114" alpha="0">
+                            <Variant mode="AMBIENT" target="alpha" value="255" />
+                            <Font family="SYNC_TO_DEVICE" size="104" weight="THIN" color="#FFA3A3A3" />
+                        </TimeText>
+                    </DigitalClock>
+                </Group>
+            </ListOption>
+
+            <ListOption id="1">
+                <Group x="0" y="0" width="450" height="450" name="analog_style_group">
+                    <!-- Analog dial ticks (interactive & low-OPR ambient) -->
+                    <PartImage x="0" y="0" width="450" height="450" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <Image resource="dial_ticks" />
+                    </PartImage>
+                    <PartImage x="0" y="0" width="450" height="450" alpha="0">
+                        <Variant mode="AMBIENT" target="alpha" value="255" />
+                        <Image resource="dial_ticks_ambient" />
+                    </PartImage>
+
+                    <!-- Upper-center Alarm tap zone (clear of Date & Slots 1/2/3) -->
+                    <Group x="125" y="120" width="200" height="110" name="analog_alarm_tap">
+                        <Launch target="ALARM" />
+                    </Group>
+
+                    <!-- Analog hands centered precisely at (225, 225) -->
+                    <AnalogClock x="0" y="0" width="450" height="450">
+                        <HourHand resource="hand_hour" x="217" y="113" width="16" height="140" pivotX="0.5" pivotY="0.8" alpha="255">
+                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                        </HourHand>
+                        <HourHand resource="hand_hour_ambient" x="217" y="113" width="16" height="140" pivotX="0.5" pivotY="0.8" alpha="0">
+                            <Variant mode="AMBIENT" target="alpha" value="255" />
+                        </HourHand>
+                        <MinuteHand resource="hand_minute" x="219" y="73" width="12" height="190" pivotX="0.5" pivotY="0.8" alpha="255">
+                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                        </MinuteHand>
+                        <MinuteHand resource="hand_minute_ambient" x="219" y="73" width="12" height="190" pivotX="0.5" pivotY="0.8" alpha="0">
+                            <Variant mode="AMBIENT" target="alpha" value="255" />
+                        </MinuteHand>
+                        <SecondHand resource="hand_second" x="220" y="49" width="10" height="220" pivotX="0.5" pivotY="0.8" alpha="255" tintColor="[CONFIGURATION.themeColor.0]">
+                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                            <Sweep frequency="5" />
+                        </SecondHand>
+                    </AnalogClock>
+
+                    <!-- Center pinion cap -->
+                    <PartDraw x="215" y="215" width="20" height="20" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <Ellipse x="3" y="3" width="14" height="14">
+                            <Fill color="#FF000000" />
+                        </Ellipse>
+                        <Ellipse x="5" y="5" width="10" height="10">
+                            <Fill color="[CONFIGURATION.themeColor.0]" />
+                        </Ellipse>
+                        <Ellipse x="8" y="8" width="4" height="4">
+                            <Fill color="#FF000000" />
+                        </Ellipse>
+                    </PartDraw>
+                    <PartDraw x="215" y="215" width="20" height="20" alpha="0">
+                        <Variant mode="AMBIENT" target="alpha" value="255" />
+                        <Ellipse x="5" y="5" width="10" height="10">
+                            <Fill color="#FF000000" />
+                        </Ellipse>
+                        <Ellipse x="5" y="5" width="10" height="10">
+                            <Stroke thickness="2" color="#FFA3A3A3" />
+                        </Ellipse>
+                    </PartDraw>
+                </Group>
+            </ListOption>
+        </ListConfiguration>
     </Scene>
 </WatchFace>

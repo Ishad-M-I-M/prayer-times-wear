@@ -10,6 +10,7 @@ import com.prayertimes.core.data.remote.CustomEndpointClient
 import com.prayertimes.core.domain.PrayerTimeRepository
 import com.prayertimes.mobile.alarm.PhoneAlarmScheduler
 import com.prayertimes.mobile.sync.PhoneWearSyncManager
+import com.prayertimes.mobile.widget.PrayerTimesWidgetProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -43,6 +44,7 @@ class MobileApp : Application() {
         createNotificationChannel()
         appScope.launch {
             PhoneAlarmScheduler.rescheduleNext(this@MobileApp)
+            PrayerTimesWidgetProvider.updateAll(this@MobileApp)
         }
     }
 
